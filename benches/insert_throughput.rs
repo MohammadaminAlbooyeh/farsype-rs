@@ -32,5 +32,9 @@ fn bench_message_serialization(c: &mut Criterion) {
     });
 }
 
-criterion_group!(benches, bench_message_construction, bench_message_serialization);
+criterion_group!(
+    benches,
+    bench_message_construction,
+    bench_message_serialization
+);
 criterion_main!(benches);

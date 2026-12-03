@@ -11,7 +11,11 @@ pub struct RabbitMqPublisher {
 }
 
 impl RabbitMqPublisher {
-    pub fn new(channel: Channel, exchange: impl Into<String>, routing_key: impl Into<String>) -> Self {
+    pub fn new(
+        channel: Channel,
+        exchange: impl Into<String>,
+        routing_key: impl Into<String>,
+    ) -> Self {
         Self {
             channel,
             exchange: exchange.into(),

@@ -6,9 +6,9 @@
 #[cfg(all(feature = "postgres", feature = "kafka"))]
 #[tokio::main]
 async fn main() -> anyhow::Result<()> {
-    use outboxed_rs::{OutboxConfig, OutboxMessage, OutboxWorker, RetryPolicy};
     use outboxed_rs::publisher::kafka::KafkaPublisher;
     use outboxed_rs::store::postgres::PostgresStore;
+    use outboxed_rs::{OutboxConfig, OutboxMessage, OutboxWorker, RetryPolicy};
     use rdkafka::config::ClientConfig;
     use rdkafka::producer::FutureProducer;
     use sqlx::postgres::PgPoolOptions;
@@ -32,7 +32,12 @@ async fn main() -> anyhow::Result<()> {
     );
     store.insert(&message).await?;
 
-    let worker = OutboxWorker::new(store, publisher, OutboxConfig::default(), RetryPolicy::default());
+    let worker = OutboxWorker::new(
+        store,
+        publisher,
+        OutboxConfig::default(),
+        RetryPolicy::default(),
+    );
     worker.poll_once().await?;
 
     Ok(())

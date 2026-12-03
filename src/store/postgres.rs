@@ -68,14 +68,12 @@ impl OutboxStore for PostgresStore {
     }
 
     async fn mark_failed(&self, id: Uuid, attempts: u32) -> Result<()> {
-        sqlx::query(
-            "UPDATE outbox_messages SET status = 'failed', attempts = $2 WHERE id = $1",
-        )
-        .bind(id)
-        .bind(attempts as i32)
-        .execute(&self.pool)
-        .await
-        .map_err(|e| OutboxError::Storage(e.to_string()))?;
+        sqlx::query("UPDATE outbox_messages SET status = 'failed', attempts = $2 WHERE id = $1")
+            .bind(id)
+            .bind(attempts as i32)
+            .execute(&self.pool)
+            .await
+            .map_err(|e| OutboxError::Storage(e.to_string()))?;
 
         Ok(())
     }

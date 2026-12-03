@@ -7,8 +7,8 @@ use outboxed_rs::{
     RetryPolicy,
 };
 use std::sync::atomic::{AtomicUsize, Ordering};
-use std::sync::Mutex;
 use std::sync::Arc;
+use std::sync::Mutex;
 use uuid::Uuid;
 
 #[derive(Default)]

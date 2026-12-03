@@ -5,9 +5,9 @@
 #[cfg(all(feature = "postgres", feature = "webhook"))]
 #[tokio::main]
 async fn main() -> anyhow::Result<()> {
-    use outboxed_rs::{OutboxConfig, OutboxMessage, OutboxWorker, RetryPolicy};
     use outboxed_rs::publisher::webhook::WebhookPublisher;
     use outboxed_rs::store::postgres::PostgresStore;
+    use outboxed_rs::{OutboxConfig, OutboxMessage, OutboxWorker, RetryPolicy};
     use sqlx::postgres::PgPoolOptions;
     use std::sync::Arc;
 
@@ -29,7 +29,12 @@ async fn main() -> anyhow::Result<()> {
     );
     store.insert(&message).await?;
 
-    let worker = OutboxWorker::new(store, publisher, OutboxConfig::default(), RetryPolicy::default());
+    let worker = OutboxWorker::new(
+        store,
+        publisher,
+        OutboxConfig::default(),
+        RetryPolicy::default(),
+    );
     worker.poll_once().await?;
 
     Ok(())

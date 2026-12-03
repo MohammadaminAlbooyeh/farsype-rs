@@ -13,11 +13,16 @@ use testcontainers::{runners::AsyncRunner, GenericImage};
 #[tokio::test]
 async fn insert_and_fetch_pending_round_trip() {
     let image = GenericImage::new("postgres", "16-alpine")
-        .with_wait_for(WaitFor::message_on_stdout("database system is ready to accept connections"))
+        .with_wait_for(WaitFor::message_on_stdout(
+            "database system is ready to accept connections",
+        ))
         .with_env_var("POSTGRES_PASSWORD", "postgres")
         .with_env_var("POSTGRES_DB", "outbox");
 
-    let container = image.start().await.expect("failed to start postgres container");
+    let container = image
+        .start()
+        .await
+        .expect("failed to start postgres container");
     let port = container
         .get_host_port_ipv4(5432)
         .await
@@ -29,10 +34,12 @@ async fn insert_and_fetch_pending_round_trip() {
         .await
         .expect("failed to connect to postgres");
 
-    sqlx::query(include_str!("../migrations/postgres/0001_create_outbox_table.sql"))
-        .execute(&pool)
-        .await
-        .expect("failed to run migration");
+    sqlx::query(include_str!(
+        "../migrations/postgres/0001_create_outbox_table.sql"
+    ))
+    .execute(&pool)
+    .await
+    .expect("failed to run migration");
 
     let store = PostgresStore::new(pool);
 
