@@ -1,0 +1,33 @@
+[package]
+name = "farsype"
+version = "0.1.0"
+edition = "2021"
+license = "MIT OR Apache-2.0"
+description = "A terminal typing test with native Persian (Farsi) RTL support"
+repository = "https://github.com/MohammadaminAlbooyeh/farsype"
+keywords = ["typing-test", "tui", "persian", "farsi", "rtl"]
+categories = ["command-line-utilities", "internationalization"]
+
+[lib]
+name = "farsype"
+path = "src/lib.rs"
+
+[[bin]]
+name = "farsype"
+path = "src/main.rs"
+
+[dependencies]
+ratatui = "0.29"
+crossterm = "0.28"
+clap = { version = "4", features = ["derive"] }
+unicode-segmentation = "1"
+unicode-bidi = "0.3"
+serde = { version = "1", features = ["derive"] }
+rand = "0.8"
+
+[dev-dependencies]
+criterion = "0.5"
+
+[[bench]]
+name = "reshape_throughput"
+harness = false
