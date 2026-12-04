@@ -26,7 +26,7 @@ fn main() -> std::io::Result<()> {
     let corpus_kind = corpus::CorpusKind::parse(&cli.corpus);
     let text = corpus::load(corpus_kind, cli.words);
 
-    let config = config::Config::default();
+    let config = config::Config::load();
     let mut app = app::App::new(text, cli.duration, config);
 
     let terminal = ratatui::init();

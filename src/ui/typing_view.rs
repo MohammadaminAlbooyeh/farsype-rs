@@ -1,7 +1,7 @@
 use ratatui::layout::{Alignment, Constraint, Direction, Layout};
-use ratatui::style::{Color, Modifier, Style};
+use ratatui::style::{Modifier, Style};
 use ratatui::text::{Line, Span};
-use ratatui::widgets::{Block, Borders, Paragraph};
+use ratatui::widgets::{Block, Borders, Paragraph, Wrap};
 use ratatui::Frame;
 
 use crate::app::{App, CharResult};
@@ -32,9 +32,9 @@ fn render_text(frame: &mut Frame, app: &App, area: ratatui::layout::Rect) {
             let result = app.results[logical_idx];
 
             let mut style = match result {
-                CharResult::Correct => Style::default().fg(Color::Green),
-                CharResult::Incorrect => Style::default().fg(Color::Red),
-                CharResult::Untyped => Style::default().fg(Color::DarkGray),
+                CharResult::Correct => Style::default().fg(app.config.theme.correct_color()),
+                CharResult::Incorrect => Style::default().fg(app.config.theme.incorrect_color()),
+                CharResult::Untyped => Style::default().fg(app.config.theme.untyped_color()),
             };
 
             if visual_col == cursor_visual_col {
@@ -48,7 +48,8 @@ fn render_text(frame: &mut Frame, app: &App, area: ratatui::layout::Rect) {
     let block = Block::default().borders(Borders::ALL).title("farsype");
     let paragraph = Paragraph::new(Line::from(spans))
         .block(block)
-        .alignment(Alignment::Right);
+        .alignment(Alignment::Right)
+        .wrap(Wrap { trim: false });
     frame.render_widget(paragraph, area);
 }
 
